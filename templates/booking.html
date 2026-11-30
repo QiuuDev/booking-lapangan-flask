@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Booking Lapangan - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Formulir <span>Booking</span></h2>
+    <form action="{{ url_for('book') }}" method="post">
+        <label for="field_id">Pilih Lapangan:</label>
+        <select name="field_id" id="field_id" required>
+            <option value="" disabled selected>-- Pilih Venue dan Lapangan --</option>
+            {% for field in fields %}
+            <option value="{{ field.id }}">{{ field.venue_name }} - {{ field.name }} ({{ field.sport_type }})</option>
+            {% endfor %}
+        </select>
+        <label for="date">Tanggal:</label>
+        <input type="date" id="date" name="date" required>
+        <label for="time">Jam Mulai:</label>
+        <input type="time" id="time" name="time" required>
+        <button type="submit" class="btn btn-accent">Booking Sekarang</button>
+    </form>
+</div>
+{% endblock %}

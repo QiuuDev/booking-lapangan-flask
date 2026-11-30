@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .glowing-text {
+        color: var(--accent-primary);
+        font-size: 5rem;
+        margin-left: 0.75rem; /* Memberi sedikit jarak */
+        font-weight: 700; /* Membuat teks nama lebih tebal */
+        animation: glow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes glow {
+        0%, 100% {
+            text-shadow: 0 0 8px rgba(57, 255, 20, 0.7), 0 0 10px rgba(57, 255, 20, 0.5);
+        }
+        50% {
+            text-shadow: 0 0 12px rgba(57, 255, 20, 1), 0 0 20px rgba(57, 255, 20, 0.7), 0 0 30px rgba(57, 255, 20, 0.5);
+        }
+    }
+</style>
+<section class="hero-section">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+        <h1>Qiu Sports Menunggumu</h1>
+        <p>
+            {% if session.user_name %}
+                <span class="glowing-text">{{ session.user_name }}</span>
+            {% endif %}
+        </p>
+        <p>Booking super premium dengan lapangan terbaik, harga terjangkau.</p>
+        <a href="{{ url_for('booking_form') }}" class="btn btn-accent">Booking Now</a>
+    </div>
+</section>
+
+<div class="container">
+    <h2 class="section-title">Lapangan <span>Pilihan</span></h2>
+    <div class="card-container">
+        {% for venue in venues %}
+        <div class="card">
+            <!-- Gambar dinamis dari database -->
+            <img src="{{ url_for('static', filename='img/' + venue.image_file) if venue.image_file else 'https://source.unsplash.com/random/400x250/?sport' }}" alt="{{ venue.name }}">
+            <div class="card-body">
+                <h3>{{ venue.name }}</h3>
+                <p>{{ venue.address }}</p>
+                <div class="card-footer">
+                    <span class="price">Mulai dari Rp{{ "%.0f"|format(venue.starting_price/1000) }}K/jam</span>
+                    <!-- Tombol ini bisa mengarah ke halaman detail venue nantinya -->
+                    <a href="{{ url_for('schedule') }}" class="btn btn-accent">Lihat Jadwal</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

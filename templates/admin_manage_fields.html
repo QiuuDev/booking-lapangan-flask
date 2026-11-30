@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Manajemen Lapangan - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="admin-section">
+        <h2 class="section-title">Tambah <span>Lapangan Baru</span></h2>
+        <form action="{{ url_for('admin_manage_fields') }}" method="post">
+            <label for="venue_id">Pilih Venue:</label>
+            <select name="venue_id" id="venue_id" required>
+                {% for venue in venues %}
+                <option value="{{ venue.id }}">{{ venue.name }}</option>
+                {% endfor %}
+            </select>
+            
+            <label for="name">Nama Lapangan (Contoh: Lapangan A (Sintetis))</label>
+            <input type="text" name="name" id="name" required>
+            
+            <label for="sport_type">Tipe Olahraga</label>
+            <input type="text" name="sport_type" id="sport_type" placeholder="Futsal atau Badminton" required>
+            
+            <label for="hourly_rate">Harga per Jam</label>
+            <input type="number" name="hourly_rate" id="hourly_rate" required>
+            
+            <button type="submit" class="btn btn-accent">Tambah Lapangan</button>
+        </form>
+    </div>
+
+    <div class="admin-section">
+        <h2 class="section-title">Daftar <span>Lapangan</span></h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Venue</th>
+                    <th>Nama Lapangan</th>
+                    <th>Tipe</th>
+                    <th>Harga/Jam</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for field in fields %}
+                <tr>
+                    <td>{{ field.venue_name }}</td>
+                    <td>{{ field.name }}</td>
+                    <td>{{ field.sport_type }}</td>
+                    <td>Rp {{ "%.0f"|format(field.hourly_rate) }}</td>
+                    <td>
+                        <form action="{{ url_for('delete_field', field_id=field.id) }}" method="post" onsubmit="return confirm('PERINGATAN: Menghapus lapangan juga akan menghapus SEMUA booking terkait. Lanjutkan?');">
+                            <button type="submit" class="btn btn-danger">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+<style>
+.admin-section {
+    background-color: var(--bg-panel);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2rem;
+}
+</style>
+{% endblock %}

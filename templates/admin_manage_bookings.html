@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+{% block title %}Manajemen Booking - Admin{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Manajemen <span>Semua Booking</span></h2>
+    {% if bookings %}
+    <div style="overflow-x:auto;">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID Order</th>
+                    <th>Pengguna</th>
+                    <th>Detail Lapangan</th>
+                    <th>Jadwal</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for booking in bookings %}
+                <tr>
+                    <td>{{ booking.order_id }}</td>
+                    <td>{{ booking.user_name }}</td>
+                    <td>{{ booking.venue_name }} - {{ booking.field_name }}</td>
+                    <td>{{ booking.booking_date }} @ {{ booking.start_time }}</td>
+                    <td>
+                        <span class="status-badge status-{{ booking.status | lower }}">{{ booking.status }}</span>
+                    </td>
+                    <td class="action-buttons">
+                        {% if booking.status == 'Confirmed' %}
+                        <form action="{{ url_for('cancel_booking', booking_id=booking.id) }}" method="post" onsubmit="return confirm('Anda yakin ingin MEMBATALKAN booking ini?');">
+                            <button type="submit" class="btn btn-warning">Batalkan</button>
+                        </form>
+                        {% endif %}
+                        <form action="{{ url_for('delete_booking', booking_id=booking.id) }}" method="post" onsubmit="return confirm('PERINGATAN: Anda akan MENGHAPUS booking ini secara permanen. Lanjutkan?');">
+                            <button type="submit" class="btn btn-danger">Hapus</button>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <p style="text-align: center;">Tidak ada data booking sama sekali.</p>
+    {% endif %}
+</div>
+<style>
+    .btn-warning { background-color: #ffc107; color: #121212; }
+    .btn-danger { background-color: #dc3545; color: white; }
+    .action-buttons { display: flex; gap: 0.5rem; }
+    .action-buttons .btn { padding: 0.5rem 1rem; font-size: 0.8rem; }
+</style>
+{% endblock %}

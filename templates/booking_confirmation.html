@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Konfirmasi Booking - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Booking <span>Berhasil</span></h2>
+    <div class="booking-summary">
+        <h3>Segera Konfirmasi Pembayaran Anda!</h3>
+        <p>Booking Anda telah kami catat dengan status **Pending**. Untuk mengamankan jadwal, silakan lakukan pembayaran melalui transfer bank dan konfirmasi melalui WhatsApp.</p>
+        
+        <h4>Detail Booking:</h4>
+        <ul>
+            <li><strong>ID Pesanan:</strong> {{ booking.order_id }}</li>
+            <li><strong>Venue:</strong> {{ booking.venue_name }}</li>
+            <li><strong>Lapangan:</strong> {{ booking.field_name }}</li>
+            <li><strong>Jadwal:</strong> {{ booking.booking_date }} pukul {{ booking.start_time }}</li>
+            <li><strong>Total Pembayaran:</strong> <span class="price">Rp {{ "%.0f"|format(booking.gross_amount) }}</span></li>
+        </ul>
+        
+        <p>Silakan transfer ke rekening berikut:</p>
+        <p><strong>BNI: 1234567890 a.n. Odi Qiu</strong></p>
+        
+        <a href="{{ whatsapp_url }}" target="_blank" class="btn btn-accent" style="width: 90%; text-align: center; margin-top: 1rem; font-size: 1.2rem;">
+            ✅ Konfirmasi via WhatsApp
+        </a>
+    </div>
+</div>
+<style>
+.booking-summary {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    padding: 2rem;
+    max-width: 600px;
+    margin: 2rem auto;
+}
+.booking-summary h3, .booking-summary h4 { color: var(--accent-primary); }
+.booking-summary ul { list-style: none; padding: 0; }
+.booking-summary li { margin-bottom: 0.5rem; }
+</style>
+{% endblock %}

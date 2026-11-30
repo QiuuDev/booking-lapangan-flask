@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Admin <span>Dashboard</span></h2>
+    
+    <div class="stat-container">
+        <div class="stat-card">
+            <h4>Total Pengguna</h4>
+            <p>{{ stats.total_users }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Total Booking</h4>
+            <p>{{ stats.total_bookings }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Booking Terkonfirmasi</h4>
+            <p>{{ stats.confirmed_bookings }}</p>
+        </div>
+        <div class="stat-card">
+            <h4>Total Pendapatan</h4>
+            <p>Rp {{ "%.0f"|format(stats.total_revenue) }}</p>
+        </div>
+    </div>
+    
+    <div class="admin-menu">
+        <h3>Menu Aksi</h3>
+        <div class="admin-menu-buttons">
+            <a href="{{ url_for('admin_confirmations') }}" class="btn btn-accent">Konfirmasi Pembayaran</a>
+            <a href="{{ url_for('admin_manage_bookings') }}" class="btn btn-accent">Manajemen Booking</a>
+            <a href="{{ url_for('admin_manage_fields') }}" class="btn btn-accent">Manajemen Lapangan</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    .stat-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+    .stat-card {
+        background-color: var(--bg-panel);
+        padding: 1.5rem;
+        border-radius: 12px;
+        text-align: center;
+        border: 1px solid var(--border-color);
+    }
+    .stat-card h4 {
+        margin: 0 0 0.5rem 0;
+        font-size: 1rem;
+        color: var(--text-secondary);
+    }
+    .stat-card p {
+        margin: 0;
+        font-size: 2.5rem;
+        font-weight: 700;
+        color: var(--accent-primary);
+    }
+    .admin-menu {
+        background-color: var(--bg-panel);
+        padding: 2rem;
+        border-radius: 12px;
+        text-align: center;
+    }
+    .admin-menu-buttons { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+</style>
+{% endblock %}

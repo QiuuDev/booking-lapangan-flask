@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Jadwal Lapangan - {{ super() }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h2 class="section-title">Jadwal <span>Terisi</span></h2>
+    <p style="text-align: center; margin-top: -2rem; margin-bottom: 3rem; color: var(--text-secondary);">Berikut adalah daftar semua jadwal yang sudah terisi untuk setiap lapangan.</p>
+
+    {% if schedule_data %}
+        {% for venue_name, venue_details in schedule_data.items() %}
+        <div class="schedule-venue-block">
+            <h3>{{ venue_name }}</h3>
+            
+            {% for field_name, field_details in venue_details.fields.items() %}
+            <div class="schedule-field-item">
+                <h4>{{ field_name }} <span class="sport-type">({{ field_details.sport_type }})</span></h4>
+                
+                {% if field_details.bookings %}
+                <ul class="booking-list">
+                    {% for booking in field_details.bookings %}
+                    <li>
+                        <strong>{{ booking.date }}</strong> pukul <strong>{{ booking.time }}</strong>
+                        (Dipesan oleh: {{ booking.user }})
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="no-booking">Belum ada jadwal yang terisi untuk lapangan ini.</p>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        {% endfor %}
+    {% else %}
+        <p style="text-align: center;">Belum ada data lapangan yang bisa ditampilkan.</p>
+    {% endif %}
+</div>
+{% endblock %}

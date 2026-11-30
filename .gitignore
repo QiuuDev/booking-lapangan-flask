@@ -1,0 +1,11 @@
+﻿
+# Added for safe GitHub push
+.venv/
+venv/
+__pycache__/
+*.pyc
+instance/
+*.db
+*.sqlite
+.env
+
